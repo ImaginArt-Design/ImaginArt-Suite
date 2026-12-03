@@ -105,17 +105,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. FAQ Accordéon
-    const faqItems = document.querySelectorAll('.faq-item');
+    // 3. FAQ Accordéon (<details> accessible clavier)
+    const faqItems = document.querySelectorAll('details.faq-item');
 
     faqItems.forEach(item => {
-        const question = item.querySelector('.faq-question');
-        question.addEventListener('click', () => {
-            const isOpen = item.classList.contains('open');
-            // Fermer tous les autres pour une lecture propre
-            faqItems.forEach(other => other.classList.remove('open'));
-            if (!isOpen) {
-                item.classList.add('open');
+        item.addEventListener('toggle', () => {
+            if (item.open) {
+                faqItems.forEach(other => {
+                    if (other !== item && other.open) {
+                        other.open = false;
+                    }
+                });
             }
         });
     });

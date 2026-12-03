@@ -3,8 +3,6 @@
    Design Studio Theme: Charcoal, Warm Gold & Official Plugin Tool Aesthetics
    ═══════════════════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Poppins:wght@300;400;600&display=swap');
-
 :root {
     /* Palette Principale */
     --bg-dark: #080706;
@@ -16,7 +14,7 @@
     /* Textes */
     --text-main: #f5f0eb;
     --text-muted: #a39587;
-    --text-dim: #6d6359;
+    --text-dim: #8c8073;
     
     /* Accents Dorés & Cuivrés */
     --gold-light: #f3dcaf;
@@ -308,10 +306,26 @@ p {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #f3dcaf 0%, #a78863 60%, #7a5e3f 100%);
+    background: linear-gradient(135deg, #f3dcaf 0%, #d4b07d 65%, #b8915d 100%);
     color: #080706;
     box-shadow: 0 4px 15px rgba(167, 136, 99, 0.3);
     border-right: none;
+}
+
+.btn:active,
+.btn-whatsapp:active,
+.btn-whatsapp-featured:active,
+.tab-btn:active,
+.install-tab-btn:active,
+.whatsapp-float:active {
+    transform: scale(0.97);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
 }
 
 .btn-primary:hover {
@@ -1884,17 +1898,24 @@ p {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     cursor: pointer;
     user-select: none;
+    list-style: none;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
 }
 
 .faq-icon {
     color: var(--gold-light);
     transition: transform 0.25s ease;
     font-size: 0.9rem;
+    flex-shrink: 0;
 }
 
-.faq-item.open .faq-icon {
+.faq-item[open] .faq-icon {
     transform: rotate(180deg);
 }
 
@@ -1903,18 +1924,13 @@ p {
     font-size: 0.93rem;
     line-height: 1.65;
     color: var(--text-muted);
-    display: none;
-}
-
-.faq-item.open .faq-answer {
-    display: block;
 }
 
 /* ═══ FOOTER ═══ */
 .site-footer {
     background: #060504;
     border-top: 1px solid var(--border-subtle);
-    padding: 60px 0 30px 0;
+    padding: 60px 0 calc(30px + env(safe-area-inset-bottom)) 0;
     margin-top: 60px;
 }
 
@@ -1972,8 +1988,9 @@ p {
 
 .toast-msg {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    left: 50%;
+    right: auto;
     background: var(--bg-card);
     border: 1px solid var(--gold-primary);
     color: var(--gold-light);
@@ -1982,15 +1999,19 @@ p {
     font-size: 0.88rem;
     font-weight: 600;
     box-shadow: var(--shadow-soft);
-    z-index: 9999;
-    transform: translateY(100px);
+    z-index: 10000;
+    transform: translateX(-50%) translateY(20px);
     opacity: 0;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .toast-msg.show {
-    transform: translateY(0);
+    transform: translateX(-50%) translateY(0);
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -2111,13 +2132,15 @@ p {
         z-index: 1050;
         transform: translateY(-120%);
         opacity: 0;
-        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+        visibility: hidden;
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0.3s ease;
         pointer-events: none;
     }
 
     .nav-links.mobile-open {
         transform: translateY(0);
         opacity: 1;
+        visibility: visible;
         pointer-events: auto;
     }
 
@@ -2950,7 +2973,7 @@ p {
     background: #20ba59;
     box-shadow: 0 8px 24px rgba(37, 211, 102, 0.55);
     transform: translateY(-2px);
-    color: #ffffff;
+    color: #080706;
 }
 
 /* Bloc Confiance / Moyens de paiement Maroc */
@@ -3029,7 +3052,7 @@ p {
    ═══════════════════════════════════════════════════════════════════════════ */
 .whatsapp-float {
     position: fixed;
-    bottom: 28px;
+    bottom: calc(28px + env(safe-area-inset-bottom));
     right: 28px;
     width: 62px;
     height: 62px;
@@ -3042,6 +3065,22 @@ p {
     z-index: 9999;
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
     cursor: pointer;
+}
+
+@media (hover: none) {
+    .whatsapp-float-tooltip {
+        display: none;
+    }
+    .btn-primary:hover,
+    .btn-secondary:hover,
+    .trust-pill:hover,
+    .pricing-card:hover,
+    .pricing-card.featured:hover,
+    .btn-whatsapp:hover,
+    .btn-whatsapp-featured:hover,
+    .whatsapp-float:hover {
+        transform: none;
+    }
 }
 
 .whatsapp-float:hover {
@@ -3154,5 +3193,17 @@ p {
     /* Benefit card */
     .benefit-number {
         font-size: 1.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .whatsapp-float-pulse {
+        animation: none;
+    }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
     }
 }
