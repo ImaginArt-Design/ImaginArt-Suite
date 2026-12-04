@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
             a.href = a.href.replace(/212663280311/g, WHATSAPP_CONFIG.number);
         });
         document.querySelectorAll('.footer-wa-link').forEach(el => {
-            el.textContent = `💬 WhatsApp : ${WHATSAPP_CONFIG.displayNumber}`;
+            el.textContent = `WhatsApp : ${WHATSAPP_CONFIG.displayNumber}`;
         });
     }
 

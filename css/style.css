@@ -73,38 +73,30 @@ html {
     background-color: var(--bg-dark);
     color: var(--text-main);
     font-family: var(--font-body);
-    overflow-x: hidden; /* Bloquer scroll horizontal partout */
+    overflow-x: clip; /* Bloquer scroll horizontal partout */
 }
 
 body {
     background-color: var(--bg-dark);
-    background-image: 
-        radial-gradient(circle at 50% 0%, rgba(167, 136, 99, 0.07) 0%, transparent 50%),
-        radial-gradient(circle at 100% 40%, rgba(167, 136, 99, 0.04) 0%, transparent 40%),
-        radial-gradient(circle at 0% 80%, rgba(167, 136, 99, 0.04) 0%, transparent 40%);
-    background-attachment: fixed;
     line-height: 1.6;
-    overflow-x: hidden; /* Bloquer scroll horizontal */
+    overflow-x: clip; /* Bloquer scroll horizontal */
     max-width: 100vw;   /* Ne jamais dépasser la largeur de l'écran */
     -webkit-font-smoothing: antialiased;
 }
 
-/* ─── PATTERN D'ARRIÈRE-PLAN (style portfolio) ─── */
+/* ─── PATTERN D'ARRIÈRE-PLAN (SVG inline léger < 250 B) ─── */
 .pattern-bg {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url('../img/pattern.svg');
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z' fill='none' stroke='%23a78863' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='1.5' fill='%23a78863'/%3E%3C/svg%3E");
     background-repeat: repeat;
-    background-size: 340px;
-    opacity: 0.06;
+    background-size: 72px 72px;
+    opacity: 0.045;
     z-index: 0;
     pointer-events: none;
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
-    will-change: transform;
 }
 
 /* Tout le contenu doit passer AU-DESSUS du pattern */
@@ -188,11 +180,9 @@ p {
     left: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(8, 7, 6, 0.88);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(8, 7, 6, 0.96);
     border-bottom: 1px solid var(--border-subtle);
-    transition: all 0.3s ease;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .navbar {
@@ -330,7 +320,7 @@ summary:focus-visible {
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(167, 136, 99, 0.45);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
     filter: brightness(1.06);
 }
 
@@ -367,13 +357,6 @@ summary:focus-visible {
     color: var(--gold-light);
     margin-bottom: 18px;
     letter-spacing: 0.2px;
-}
-
-.badge-tag .pulse-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: #26a69a;
 }
 
 /* ═══ HERO SECTION ═══ */
@@ -437,22 +420,21 @@ summary:focus-visible {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(24, 21, 18, 0.75);
+    background: var(--bg-card);
     border: 1px solid rgba(167, 136, 99, 0.24);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
     padding: 7px 16px;
     border-radius: var(--radius-full);
     font-size: 0.84rem;
     color: var(--text-muted);
-    backdrop-filter: blur(8px);
-    transition: all 0.25s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .trust-pill:hover {
     border-color: var(--border-bright);
-    background: rgba(34, 30, 25, 0.9);
+    background: var(--bg-card-hover);
     color: var(--text-main);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     transform: translateY(-2px);
 }
 
@@ -508,7 +490,6 @@ summary:focus-visible {
     padding: 2px 6px;
     border-radius: 4px;
     letter-spacing: 0.5px;
-    box-shadow: 0 0 10px rgba(255, 124, 0, 0.3);
 }
 
 .preview-app-title {
@@ -525,14 +506,6 @@ summary:focus-visible {
     font-size: 0.76rem;
     color: var(--text-dim);
     font-family: monospace;
-}
-
-.status-indicator-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #26a69a;
-    box-shadow: 0 0 8px #26a69a;
 }
 
 .preview-body {
@@ -611,7 +584,6 @@ summary:focus-visible {
 
 .canvas-board.selected {
     border-color: var(--gold-primary);
-    box-shadow: 0 0 12px rgba(167, 136, 99, 0.2);
 }
 
 .board-label {
@@ -682,15 +654,15 @@ summary:focus-visible {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at center, #1c1814 0%, #0d0c0a 100%);
+    background: #0d0c0a;
     text-align: center;
     padding: 30px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.25s ease;
 }
 
 .video-placeholder:hover {
-    background: radial-gradient(circle at center, #231e19 0%, #0e0d0b 100%);
+    background: #14120f;
 }
 
 .play-button-big {
@@ -699,21 +671,22 @@ summary:focus-visible {
     border-radius: 50%;
     aspect-ratio: 1 / 1;
     flex-shrink: 0;
-    background: linear-gradient(135deg, #f3dcaf 0%, #a78863 100%);
+    border: none;
+    background: linear-gradient(135deg, #f3dcaf 0%, #c9a87c 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     color: #080706;
     cursor: pointer;
-    box-shadow: 0 0 35px rgba(167, 136, 99, 0.5);
-    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    transition: transform 0.2s ease, filter 0.2s ease;
     margin-bottom: 18px;
     padding-left: 4px; /* Centrage optique du triangle play */
 }
 
 .play-button-big:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 50px rgba(167, 136, 99, 0.7);
+    transform: scale(1.06);
+    filter: brightness(1.05);
 }
 
 .video-placeholder-title {
@@ -854,7 +827,7 @@ summary:focus-visible {
 .demo-tab-btn.active {
     background: #1c1814;
     border-color: var(--gold-primary);
-    box-shadow: 0 0 20px rgba(167, 136, 99, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     color: var(--text-main);
 }
 
@@ -1134,14 +1107,13 @@ summary:focus-visible {
     position: absolute;
     inset: 24px;
     border: 2px solid #ab47bc;
-    background: rgba(171, 71, 188, 0.18);
+    background: rgba(171, 71, 188, 0.16);
     border-radius: 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 0 25px rgba(171, 71, 188, 0.35);
 }
 
 .spot-glow-badge {
@@ -1289,7 +1261,6 @@ summary:focus-visible {
     border-color: var(--gold-primary);
     background: rgba(167, 136, 99, 0.15);
     color: var(--gold-light);
-    box-shadow: 0 0 12px rgba(167, 136, 99, 0.25);
 }
 
 .asset-chip-svg {
@@ -2123,9 +2094,7 @@ summary:focus-visible {
         top: 60px;
         left: 0;
         right: 0;
-        background: rgba(8, 7, 6, 0.97);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        background: rgba(8, 7, 6, 0.98);
         border-bottom: 1px solid var(--border-subtle);
         padding: 12px 20px 24px;
         gap: 0;
@@ -2433,7 +2402,7 @@ summary:focus-visible {
         min-height: 52px;
         flex-shrink: 0;
         margin-bottom: 10px;
-        box-shadow: 0 0 25px rgba(167, 136, 99, 0.45);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
         padding-left: 3px;
     }
 
@@ -3084,30 +3053,8 @@ summary:focus-visible {
 }
 
 .whatsapp-float:hover {
-    transform: scale(1.1);
-    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
-}
-
-.whatsapp-float-pulse {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: #25D366;
-    opacity: 0.6;
-    animation: wa-pulse 2s infinite ease-out;
-    z-index: -1;
-}
-
-@keyframes wa-pulse {
-    0% {
-        transform: scale(1);
-        opacity: 0.6;
-    }
-    100% {
-        transform: scale(1.6);
-        opacity: 0;
-    }
+    transform: scale(1.06);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 }
 
 .whatsapp-float-tooltip {

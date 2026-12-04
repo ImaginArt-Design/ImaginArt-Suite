@@ -124,8 +124,8 @@
     <link rel="icon" type="image/svg+xml" href="img/logo_icon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -160,7 +160,7 @@
                 </div>
 
                 <!-- Bouton Hamburger (visible uniquement sur mobile via CSS) -->
-                <button class="nav-hamburger" id="nav-hamburger-btn" aria-label="Ouvrir le menu" aria-expanded="false">
+                <button type="button" class="nav-hamburger" id="nav-hamburger-btn" aria-label="Ouvrir le menu" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -176,7 +176,6 @@
         <div class="container">
             <div class="hero-content">
                 <div class="badge-tag">
-                    <span class="pulse-dot"></span>
                     Édition Spéciale Ateliers &amp; Imprimeries — Version 4.0
                 </div>
                 
@@ -231,13 +230,12 @@
                         <span class="preview-app-title">Adobe Illustrator — Imagin'Art Suite v4.0</span>
                     </div>
                     <div class="preview-status-tag">
-                        <span class="status-indicator-dot"></span>
                         <span>16 Outils Connectés &bull; Moteur Natif</span>
                     </div>
                 </div>
 
                 <div class="preview-body-image" style="padding:0; background:#12100e; overflow:hidden; border-bottom-left-radius:14px; border-bottom-right-radius:14px;">
-                    <img src="img/suite dans illustrator.webp" alt="Imagin'Art Suite dans Adobe Illustrator" style="width:100%; height:auto; display:block; object-fit:contain; filter:drop-shadow(0 10px 30px rgba(0,0,0,0.5));">
+                    <img src="img/suite dans illustrator.webp" alt="Imagin'Art Suite dans Adobe Illustrator" width="2559" height="1397" decoding="async" style="width:100%; height:auto; display:block; object-fit:contain; filter:drop-shadow(0 10px 30px rgba(0,0,0,0.5));">
                 </div>
             </div>
         </div>
@@ -261,23 +259,11 @@
                     <iframe id="demo-youtube-player" title="Imagin'Art Suite — Tutoriel Officiel" data-src="https://www.youtube.com/embed/y3kVtjIKukU?autoplay=1&amp;rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:none; width:100%; height:100%; border:0;"></iframe>
 
                     <!-- Zone de lancement vidéo avec miniature officielle -->
-                    <div class="video-placeholder" id="video-placeholder-box" onclick="launchDemoVideo()" style="background: linear-gradient(rgba(8,7,6,0.12), rgba(8,7,6,0.28)), url('img/demo-poster.png') center/cover no-repeat; cursor:pointer;">
-                        <div class="play-button-big" id="play-demo-btn" title="Lancer le tutoriel officiel">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                        </div>
+                    <div class="video-placeholder" id="video-placeholder-box" style="background: linear-gradient(rgba(8,7,6,0.12), rgba(8,7,6,0.28)), url('img/demo-poster.webp') center/cover no-repeat; cursor:pointer;">
+                        <button type="button" class="play-button-big" id="play-demo-btn" title="Lancer le tutoriel officiel" aria-label="Lancer la vidéo de démonstration">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
                     </div>
-                    <script>
-                        function launchDemoVideo() {
-                            var box = document.getElementById('video-placeholder-box');
-                            var yt = document.getElementById('demo-youtube-player');
-                            if (box) box.style.display = 'none';
-                            if (yt) {
-                                if (!yt.getAttribute('src')) yt.setAttribute('src', yt.getAttribute('data-src'));
-                                yt.style.display = 'block';
-                            }
-                        }
-                        window.launchDemoVideo = launchDemoVideo;
-                    </script>
                 </div>
 
                 <div class="video-info-bar">
@@ -697,7 +683,6 @@
         <div class="container">
             <div class="section-header">
                 <div class="badge-tag">
-                    <span class="pulse-dot"></span>
                     Offre Spéciale Ateliers &bull; Maroc
                 </div>
                 <h2 class="section-title">Des tarifs accessibles, pensés pour nos ateliers</h2>
@@ -1060,6 +1045,7 @@
                         <li><strong>Laabidi Abdelghani</strong> (Imagin'Art)</li>
                         <li><a href="https://wa.me/212663280311" target="_blank" rel="noopener noreferrer" class="footer-wa-link" style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg> WhatsApp : +212 6 63 28 03 11</a></li>
                         <li><a href="mailto:laabidi.cloud@gmail.com" style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> laabidi.cloud@gmail.com</a></li>
+                        <li><a href="https://support.imaginart-design.com/?app=suite" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Support &amp; Feedback</a></li>
                         <li><a href="https://g.page/r/CQN1IYTRR-8mECE/review" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:8px; color:#fbbf24; font-weight:600;"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg> <span>★★★★★</span> Avis clients Google (5.0 ★)</a></li>
                     </ul>
                 </div>
@@ -1077,11 +1063,10 @@
 
     <!-- ═══ BOUTON FLOTTANT WHATSAPP ═══ -->
     <a href="https://wa.me/212663280311?text=Salam%20Abdelghani,%20j%27aimerais%20avoir%20plus%20d%27informations%20sur%20Imagin%27Art%20Suite." target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="Discuter sur WhatsApp" aria-label="Contact WhatsApp">
-        <span class="whatsapp-float-pulse"></span>
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="#ffffff"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
         <span class="whatsapp-float-tooltip">Discuter sur WhatsApp</span>
     </a>
 
-    <script src="js/main.js?v=6"></script>
+    <script src="js/main.js?v=7" defer></script>
 </body>
 </html>
